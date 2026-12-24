@@ -19,6 +19,9 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # next.config.ts bắt buộc có. Build không gọi backend nên không cần địa chỉ thật.
+      API_BASE_URL: http://localhost:8080
     steps:
       # Action ghim theo SHA commit (kèm bản ở chú thích) để tag bị đổi cũng không ảnh hưởng.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
