@@ -1,0 +1,65 @@
+/*
+ * Token thiết kế — nguồn: DESIGN.md. Sửa giá trị ở đây, không sửa trong component.
+ * Lớp 1 (primitive): chỉ file này dùng. Lớp 2 (semantic): đưa thành class Tailwind ở src/app/globals.css.
+ * Màu là lõi thương hiệu chung với grocery-cms (src/styles/tokens.css bên đó): đổi thì sửa cả hai.
+ */
+
+/* ---------- Lớp 1: primitive ---------- */
+:root {
+  /* Xanh "lá dong" */
+  --brand-50: #edfaf1;
+  --brand-100: #d4f9e0;
+  --brand-200: #c1fbd4;
+  --brand-300: #86d3a4;
+  --brand-600: #166b40;
+  --brand-700: #125a36;
+  --brand-800: #0e4a2c;
+
+  /* Trung tính */
+  --zinc-0: #ffffff;
+  --zinc-100: #f4f4f5;
+  --zinc-200: #e4e4e7;
+  --zinc-450: #8a8a93;
+  --zinc-500: #71717a;
+  --zinc-600: #52525b;
+  --zinc-700: #3f3f46;
+  --zinc-900: #18181b;
+
+  /* Trạng thái */
+  --amber-100: #fef0c7;
+  --amber-700: #b54708;
+  --amber-800: #93370d;
+  --red-50: #fef3f2;
+  --red-700: #b42318;
+  --red-800: #912018;
+  --blue-50: #eff4ff;
+  --blue-700: #175cd3;
+  --blue-800: #1849a9;
+}
+
+/* ---------- Lớp 2: semantic ---------- */
+:root {
+  --ink: var(--zinc-900);
+  --ink-2: var(--zinc-600);
+  --ink-3: var(--zinc-500);
+  --canvas: var(--zinc-0);
+  --surface-2: var(--zinc-100);
+  --hairline: var(--zinc-200);
+  --border-input: var(--zinc-450);
+
+  --success-bg: var(--brand-50);
+  --success-fg: var(--brand-800);
+  --success-strong: var(--brand-600);
+  --warning-bg: var(--amber-100);
+  --warning-fg: var(--amber-800);
+  --warning-strong: var(--amber-700);
+  --danger-bg: var(--red-50);
+  --danger-fg: var(--red-800);
+  --danger-strong: var(--red-700);
+  --info-bg: var(--blue-50);
+  --info-fg: var(--blue-800);
+  --info-strong: var(--blue-700);
+  --neutral-bg: var(--zinc-100);
+  --neutral-fg: var(--zinc-700);
+  --neutral-strong: var(--zinc-600);
+}
