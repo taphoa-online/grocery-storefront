@@ -1,21 +1,17 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
-import { StatusMessage } from "@/components/patterns/status-message"
-import { buttonClass } from "@/components/ui/button"
+import { PageShell } from "@/components/layout/page-shell"
+import { SiteFooter } from "@/components/layout/site-footer"
+import { NotFoundMessage } from "@/components/patterns/not-found-message"
 import { t } from "@/locales"
 
 export const metadata: Metadata = { title: t.notFound.title }
 
+/** Đường dẫn không khớp trang nào. */
 export default function NotFound() {
   return (
-    <StatusMessage
-      title={t.notFound.title}
-      description={t.notFound.description}
-    >
-      <Link href="/" className={buttonClass("primary")}>
-        {t.common.backHome}
-      </Link>
-    </StatusMessage>
+    <PageShell footer={<SiteFooter />}>
+      <NotFoundMessage />
+    </PageShell>
   )
 }

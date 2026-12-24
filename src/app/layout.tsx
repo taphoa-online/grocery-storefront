@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { inter } from "@/app/fonts"
-import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { t } from "@/locales"
 import "./globals.css"
@@ -11,6 +10,7 @@ export const metadata: Metadata = {
   description: t.app.description,
 }
 
+/** `main` và chân trang nằm ở PageShell, vì trang chủ và trang hàng đọc dữ liệu chân trang theo cách khác nhau. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="vi" className={inter.variable}>
@@ -22,10 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {t.common.skipToContent}
         </a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   )
