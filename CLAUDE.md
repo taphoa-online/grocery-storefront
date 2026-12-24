@@ -5,9 +5,6 @@
 Trang bán hàng (Next.js 16 App Router, React 19, TypeScript, Tailwind 4) cho website tạp hoá. Gọi API của
 `grocery-backend` (repo cạnh bên: `../grocery-backend`). Repo **public**.
 
-> **Đang dựng nền.** Các mục đánh dấu ⏳ là quy ước đã duyệt nhưng **chưa có trong code**: công cụ (Prettier, Vitest,
-> CI) ở PR 2; `src/lib`, `src/locales`, token, component ở PR 3. PR nào làm xong thì bỏ dấu ⏳ tương ứng.
-
 ## Lệnh
 
 | Việc | Lệnh |
@@ -16,8 +13,8 @@ Trang bán hàng (Next.js 16 App Router, React 19, TypeScript, Tailwind 4) cho w
 | Cài thư viện | `npm install` (chỉ npm, commit `package-lock.json`) |
 | Chạy dev | `npm run dev` → http://localhost:3000 |
 | Lint / build | `npm run lint` · `npm run build` (build kiểm cả kiểu) |
-| ⏳ Biến môi trường | `cp .env.example .env` |
-| ⏳ Định dạng / kiểu / test | `npm run format:check` · `npm run typecheck` · `npm test` |
+| Biến môi trường | `cp .env.example .env` |
+| Định dạng / kiểu / test | `npm run format:check` · `npm run typecheck` · `npm test` |
 
 Backend cho dev chạy ở cửa sổ `grocery-backend`: `docker compose up -d` rồi
 `mise exec -- ./mvnw spring-boot:run` (http://localhost:8080).
@@ -30,14 +27,14 @@ Backend cho dev chạy ở cửa sổ `grocery-backend`: `docker compose up -d` 
 - `node_modules/next/dist/docs/` — tài liệu đúng bản Next đang cài (xem `AGENTS.md`).
 - `docs/design-ref/` — tham khảo bên ngoài, **không** phải thiết kế của dự án.
 
-## Cấu trúc ⏳
+## Cấu trúc
 
 ```
 src/
   app/          route, layout, error, global-error, not-found
-  components/   ui/ (Button…), layout/ (Header, Footer), patterns/ (ProductImage, ErrorState…)
+  components/   ui/ (buttonClass…), layout/ (Header, Footer), patterns/ (ProductImage, LoadError, StatusMessage…)
   features/<f>/ mỗi tính năng: api/ (đọc dữ liệu), components/, lib/ (hàm pure)
-  lib/          api/ (fetch, ApiError), env/, money.ts, image-src.ts, error-message.ts
+  lib/          api/ (fetch, ApiError), env/, money.ts, image-src.ts, error-digest.ts
   locales/      vi.ts — toàn bộ chữ hiển thị
   styles/       tokens.css — token thiết kế
   test/         setup.ts, msw-server.ts
