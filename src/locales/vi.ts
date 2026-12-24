@@ -6,9 +6,35 @@
  * Câu có biến viết dạng hàm.
  */
 export const vi = {
+  app: {
+    /** Tên tạm, chờ BA chốt thương hiệu (DESIGN.md Phần 3, câu 2). */
+    name: "Tạp hoá Online",
+    description: "Cửa hàng tạp hoá trực tuyến.",
+  },
+
   common: {
+    retry: "Thử lại",
+    retrying: "Đang thử lại…",
+    backHome: "Về trang chủ",
+    skipToContent: "Tới nội dung chính",
+    traceId: (id: string) => `Mã tra cứu: ${id}`,
     /** Tiền Việt Nam; `amount` đã có dấu phân cách. */
     vnd: (amount: string) => `${amount}đ`,
+  },
+
+  home: {
+    /** Nội dung tạm, chờ BA chốt trang chủ hiện gì (câu 4). */
+    preparing: "Cửa hàng đang được chuẩn bị.",
+  },
+
+  notFound: {
+    title: "Không tìm thấy trang này.",
+    description: "Sản phẩm hoặc danh mục có thể đã ngừng bán.",
+  },
+
+  loadError: {
+    title: "Chưa tải được trang.",
+    description: "Kiểm tra kết nối rồi thử lại.",
   },
 
   /** Lỗi cấu hình, chỉ lập trình viên thấy khi build hoặc khởi động. */
