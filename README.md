@@ -21,6 +21,9 @@ Mở http://localhost:3000
 
 | Việc | Lệnh |
 |---|---|
+| Chạy test | `npm test` (hoặc `npm run test:watch`) |
 | Kiểm tra lint | `npm run lint` |
+| Kiểm tra kiểu | `npm run typecheck` |
+| Định dạng code | `npm run format` (kiểm không sửa: `npm run format:check`) |
 | Build production | `npm run build` |
 | Chạy bản build | `npm start` |
