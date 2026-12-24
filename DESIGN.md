@@ -189,13 +189,13 @@ Focus: vòng 2px `brand-600`, cách 2px, áp dụng cho mọi phần tử bấm 
 │                          │  Coca-Cola lon 330ml
 │           ảnh            │  10.000đ / lon
 │                          │  Còn hàng
-└──────────────────────────┘  [ nút: chờ BA, câu 5 ]
+└──────────────────────────┘
 [1] [2] [3] [4]
 Mô tả…
 ```
 
-- Từ 1024px: ảnh bên trái tối đa 640px, cột phải 360px dính khi cuộn. Dưới đó một cột, giá và nút (nếu có) nằm ở thanh
-  dính dưới màn hình.
+- Từ 1024px: ảnh bên trái tối đa 640px, cột phải 360px dính khi cuộn. Dưới đó một cột. Thanh giá và
+  nút dính dưới màn hình: thêm cùng giỏ hàng.
 - Ảnh nhỏ 64px, vùng bấm đủ 44px, ảnh đang xem viền 2px `brand-600` + `aria-current`. Một ảnh thì không hiện dải ảnh nhỏ.
 - "Còn hàng" badge success, "Hết hàng" badge neutral. Không hiện số tồn (API không trả).
 - Không có mô tả hoặc thương hiệu thì bỏ hẳn vùng đó, không ghi "Đang cập nhật".
@@ -229,17 +229,17 @@ Mỗi trang một `h1`; có liên kết "Tới nội dung chính" khi bấm Tab.
 
 ---
 
-## Phần 3 — Còn chờ BA
+## Phần 3 — Quyết định nghiệp vụ
 
-Không tự đoán; có câu trả lời thì sửa vào mục tương ứng.
+Duyệt ngày 2026-12-24. Mục "tạm chốt" vẫn cần chủ cửa hàng hoặc BA xác nhận trước khi mở bán.
 
-| # | Câu hỏi | Ảnh hưởng |
-|---|---|---|
-| 1 | Giá và còn hàng được hiện chậm tối đa bao lâu? Backend lỗi thì hiện dữ liệu cũ hay báo lỗi? | 2.7 |
-| 2 | Tên thương hiệu, logo (tạm dùng chữ "Tạp hoá Online") | 2.3 |
-| 3 | Nội dung chân trang | 2.3 |
-| 4 | Trang chủ hiện gì (API chưa có "nổi bật", "bán chạy", banner) | 2.3 |
-| 5 | Nút ở trang sản phẩm trước khi có giỏ hàng | 2.5 |
-| 6 | Vị trí của sản phẩm hết hàng | 2.5 |
-| 7 | Có sắp xếp, lọc hay không | 2.3 |
-| 8 | Đường dẫn `/danh-muc/…`, `/san-pham/…` | — |
+| # | Câu hỏi | Quyết định | Trạng thái |
+|---|---|---|---|
+| 1 | Giá, còn hàng hiện chậm bao lâu? | Thường khoảng 1 phút, tối đa 5 phút. Backend lỗi: trang danh mục, sản phẩm đã có người xem vẫn hiện dữ liệu cũ, có thể quá 5 phút; trang khác báo lỗi kèm "Thử lại" | **Tạm chốt** |
+| 2 | Tên, logo | Chữ "Tạp hoá Online"; favicon chữ "T" trắng trên nền `brand-600` | Chốt, thay khi có logo |
+| 3 | Chân trang | Tên cửa hàng và liên kết các danh mục gốc. Địa chỉ, điện thoại, chính sách: chưa có | **Tạm chốt** |
+| 4 | Trang chủ | Dải danh mục; tối đa 6 danh mục gốc đầu tiên, mỗi mục 4–5 sản phẩm mới nhất và "Xem tất cả"; mục trống thì ẩn | Chốt |
+| 5 | Nút ở trang sản phẩm khi chưa có giỏ | Không có nút, chỉ hiện giá và "Còn hàng" / "Hết hàng" | Chốt, thêm nút cùng giỏ hàng |
+| 6 | Sản phẩm hết hàng | Giữ nguyên vị trí, badge "Hết hàng", vẫn xem được chi tiết | Chốt |
+| 7 | Sắp xếp, lọc | Chưa có. Mới thêm đứng trước; thu hẹp bằng danh mục con | Chốt |
+| 8 | Đường dẫn | `/danh-muc/<slug>`, `/san-pham/<slug>`, trang sau: `/danh-muc/<slug>/trang/<số>` | Chốt trước khi ra mắt |

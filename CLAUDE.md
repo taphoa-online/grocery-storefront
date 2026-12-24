@@ -77,8 +77,15 @@ Phần 3 của `~/.claude/feature-checklist.md`. Mỗi khi review ra lỗi hoặ
   `ensureStatic = "navigation"` và `generateStaticParams` trả một slug giữ chỗ, gặp slug đó thì gọi `notFound()` trước
   khi gọi API. Trang như vậy không đọc được `searchParams`.
 - Build không được cần backend (CI không có): phần đọc API không theo slug đặt sau `await connection()` trong `<Suspense>`.
-- `cacheLife`: `expire` mới là độ cũ tối đa, không phải `revalidate`. Trang ít người xem có thể hiện dữ liệu cũ gần bằng
-  `expire` cho khách đầu tiên.
+- `cacheLife`: khi backend sống, `expire` mới là độ cũ tối đa, không phải `revalidate`. Khi backend chết, trang
+  `ensureStatic` còn người xem thì hiện dữ liệu cũ **không giới hạn** (Next gia hạn bản cũ sau mỗi lần tải lại lỗi, đã
+  thử 400 giây) — đã duyệt. Trang chủ thì báo lỗi sau khoảng `revalidate`, mã HTTP vẫn 200.
+- Trang `ensureStatic` không được có `connection()` kể cả trong layout. Trang chủ (`(home)`) và trang hàng (`(shop)`)
+  vì vậy có layout riêng, mỗi bên tự đọc danh mục cho chân trang.
+- Trang `ensureStatic` gọi `notFound()` trả đúng mã 404, nhưng nội dung "Không tìm thấy" do trình duyệt vẽ: xem bằng
+  `curl` chỉ thấy khung trống, phải kiểm bằng trình duyệt.
+- Trên macOS, `/danh-muc/BIA` và `/danh-muc/bia` dùng chung một tệp cache (ổ đĩa không phân biệt hoa thường) nên có thể
+  trả nhầm kết quả của nhau. Ổ đĩa Linux thông thường có phân biệt nên không gặp.
 - `images.maximumResponseBody` phải ≥ 5.242.880 (giới hạn tải lên của backend). Đặt 5.000.000 như ví dụ trong docs của
   Next thì ảnh sát 5MB lỗi 413.
 - `next/image` không gọi được địa chỉ IP nội bộ (400) → ảnh đi qua rewrite `/api/images/*`, chỉ mở đường này, không mở cả
