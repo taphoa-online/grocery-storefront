@@ -12,6 +12,7 @@ Website bán hàng cho khách — website tạp hoá online (Next.js, TypeScript
 ```bash
 nvm use
 npm install
+cp .env.example .env   # lần đầu
 npm run dev
 ```
 
