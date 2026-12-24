@@ -44,7 +44,12 @@ export const vi = {
 
   product: {
     perUnit: (unit: string) => `/ ${unit}`,
+    inStock: "Còn hàng",
     outOfStock: "Hết hàng",
+    description: "Mô tả",
+    images: "Ảnh sản phẩm",
+    imageAlt: (name: string, position: number) => `${name}, ảnh ${position}`,
+    showImage: (position: number) => `Xem ảnh ${position}`,
   },
 
   footer: {
