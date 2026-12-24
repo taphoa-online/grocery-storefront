@@ -42,3 +42,8 @@ next-env.d.ts
 
 # allow env template
 !.env.example
+
+# Spec Kit + Claude Code (cục bộ, giống grocery-backend và grocery-cms)
+.claude/
+.specify/
+specs/
