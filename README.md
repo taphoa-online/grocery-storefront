@@ -24,3 +24,12 @@ Mở http://localhost:3000
 | Kiểm tra lint | `npm run lint` |
 | Build production | `npm run build` |
 | Chạy bản build | `npm start` |
+
+## Tài liệu
+
+| Tài liệu | Nội dung |
+|---|---|
+| [`DESIGN.md`](DESIGN.md) | Hệ thiết kế: màu, chữ, bố cục, thành phần, trạng thái. Phần 1 dùng chung với `grocery-cms` |
+| [`CLAUDE.md`](CLAUDE.md) | Quy ước dự án: cấu trúc, gọi API, lỗi, cache, ảnh, chữ giao diện, git |
+| `../grocery-backend/docs/api/` | Hợp đồng API của từng tính năng |
+| [`docs/design-ref/`](docs/design-ref/) | Tài liệu tham khảo bên ngoài — không phải thiết kế của dự án |
