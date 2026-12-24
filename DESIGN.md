@@ -1,6 +1,7 @@
 # DESIGN.md — Tạp hoá Online (trang bán hàng)
 
-> Trạng thái: **chờ duyệt** (v1.0, 2026-12-24). Duyệt xong mới chuyển token vào code.
+> Trạng thái: **đã duyệt 2026-12-24** (v1.0). Giá trị token ở `src/styles/tokens.css`, class Tailwind ở
+> `src/app/globals.css`.
 
 Đối tượng: khách mua hàng tạp hoá, phần lớn dùng điện thoại. Việc chính: **tìm đúng món, thấy rõ ảnh, giá,
 đơn vị bán và còn hàng hay không**. Trang làm cho màn hình nhỏ trước, ảnh sản phẩm là phần nổi nhất.
