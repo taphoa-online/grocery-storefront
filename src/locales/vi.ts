@@ -21,6 +21,7 @@ export const vi = {
       next: "Trang sau",
       page: (page: number) => `Trang ${page}`,
     },
+    loading: "Đang tải…",
     retry: "Thử lại",
     retrying: "Đang thử lại…",
     backHome: "Về trang chủ",
@@ -31,7 +32,10 @@ export const vi = {
   },
 
   home: {
-    /** Nội dung tạm, thay bằng danh mục và sản phẩm (DESIGN.md Phần 3, câu 4). */
+    categories: "Danh mục sản phẩm",
+    viewAll: "Xem tất cả",
+    viewAllOf: (name: string) => `Xem tất cả ${name}`,
+    /** Chưa có danh mục hoặc sản phẩm nào đang bán. */
     preparing: "Cửa hàng đang được chuẩn bị.",
   },
 
