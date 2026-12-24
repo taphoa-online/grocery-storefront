@@ -7,12 +7,20 @@
  */
 export const vi = {
   app: {
-    /** Tên tạm, chờ BA chốt thương hiệu (DESIGN.md Phần 3, câu 2). */
+    /** Thay khi có thương hiệu (DESIGN.md Phần 3, câu 2). */
     name: "Tạp hoá Online",
     description: "Cửa hàng tạp hoá trực tuyến.",
   },
 
   common: {
+    home: "Trang chủ",
+    breadcrumb: "Đường dẫn",
+    pagination: {
+      label: "Phân trang",
+      previous: "Trang trước",
+      next: "Trang sau",
+      page: (page: number) => `Trang ${page}`,
+    },
     retry: "Thử lại",
     retrying: "Đang thử lại…",
     backHome: "Về trang chủ",
@@ -23,8 +31,24 @@ export const vi = {
   },
 
   home: {
-    /** Nội dung tạm, chờ BA chốt trang chủ hiện gì (câu 4). */
+    /** Nội dung tạm, thay bằng danh mục và sản phẩm (DESIGN.md Phần 3, câu 4). */
     preparing: "Cửa hàng đang được chuẩn bị.",
+  },
+
+  category: {
+    pageTitle: (name: string, page: number) => `${name} - Trang ${page}`,
+    children: "Danh mục con",
+    empty: "Danh mục này chưa có sản phẩm.",
+    browseOthers: "Xem danh mục khác",
+  },
+
+  product: {
+    perUnit: (unit: string) => `/ ${unit}`,
+    outOfStock: "Hết hàng",
+  },
+
+  footer: {
+    categories: "Danh mục sản phẩm",
   },
 
   notFound: {

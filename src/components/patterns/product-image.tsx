@@ -79,7 +79,7 @@ export function ProductImage({
 }) {
   const src = resolveImageSrc(url)
   return (
-    <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-hairline bg-canvas">
+    <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-hairline bg-canvas group-hover:border-border-input">
       {src ? (
         <Photo key={src} src={src} alt={alt} sizes={sizes} eager={eager} />
       ) : (

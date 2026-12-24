@@ -61,3 +61,5 @@ export function createApi({
     },
   }
 }
+
+export type Api = ReturnType<typeof createApi>
