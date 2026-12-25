@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { connection } from "next/server"
 import { Suspense } from "react"
 
 import { fetchCart } from "@/features/cart/api/cart-api"
@@ -10,7 +11,9 @@ import { t } from "@/locales"
 
 export const metadata: Metadata = { title: t.cart.title }
 
+/** `connection()`: không gọi API khi Next dựng trước trang lúc khách sắp bấm vào (CLAUDE.md). */
 async function CartContent() {
+  await connection()
   return <CartView cart={await fetchCart(api, await readCartToken())} />
 }
 
