@@ -9,6 +9,8 @@ const { apiBaseUrl } = readEnv(process.env, t.env)
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Khi chạy dev, Next in cả tham số của Server Action ra terminal: có số điện thoại, địa chỉ của khách.
+  logging: { serverFunctions: false },
   images: {
     // Chỉ thu nhỏ ảnh sản phẩm; `search: ""` chặn thêm query để tạo vô số bản ảnh.
     localPatterns: [{ pathname: "/api/images/**", search: "" }],

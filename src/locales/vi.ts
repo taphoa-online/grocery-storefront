@@ -118,6 +118,103 @@ export const vi = {
     },
   },
 
+  order: {
+    title: "Đơn hàng",
+    titleOf: (code: string) => `Đơn hàng ${code}`,
+    keepCode: "Lưu lại mã đơn để tra cứu sau.",
+    code: "Mã đơn",
+    phone: "Số điện thoại đặt hàng",
+    items: "Sản phẩm",
+    subtotal: "Tiền hàng",
+    discount: "Giảm giá",
+    shippingFee: "Phí giao hàng",
+    freeShipping: "Miễn phí",
+    grandTotal: "Tổng cộng",
+    payment: "Thanh toán",
+    delivery: "Giao tới",
+    noteOf: (note: string) => `Ghi chú: ${note}`,
+    history: "Lịch sử đơn",
+    status: {
+      PENDING: "Chờ xác nhận",
+      CONFIRMED: "Đã xác nhận",
+      SHIPPING: "Đang giao",
+      COMPLETED: "Hoàn thành",
+      CANCELLED: "Đã huỷ",
+      /** Trạng thái mà trang này chưa biết. */
+      OTHER: "Đang xử lý",
+    },
+    statusNote: {
+      waitShop: "Cửa hàng sẽ xác nhận đơn trước khi giao.",
+      waitTransfer:
+        "Đơn được xác nhận sau khi cửa hàng nhận được tiền. Tải lại trang để xem trạng thái mới.",
+      preparing: "Cửa hàng đang chuẩn bị hàng.",
+      willRefund: "Cửa hàng đã nhận tiền của đơn này và sẽ hoàn lại.",
+      refunded: "Cửa hàng đã hoàn tiền.",
+    },
+    paymentMethod: {
+      COD: "Trả tiền khi nhận hàng",
+      BANK_TRANSFER: "Chuyển khoản ngân hàng",
+    },
+    paymentStatus: {
+      PENDING: "Chưa thanh toán",
+      SUCCEEDED: "Đã thanh toán",
+      FAILED: "Không thanh toán",
+      REFUNDED: "Đã hoàn tiền",
+    },
+    event: {
+      PLACED: "Đã đặt hàng",
+      CONFIRMED: "Cửa hàng đã xác nhận",
+      PAYMENT_RECEIVED: "Đã nhận tiền",
+      SHIPPED: "Bắt đầu giao",
+      COMPLETED: "Hoàn thành",
+      CANCELLED: "Đã huỷ",
+      REFUNDED: "Đã hoàn tiền",
+    },
+    transfer: {
+      title: "Chuyển khoản",
+      qr: "Mã QR chuyển khoản",
+      bank: "Ngân hàng",
+      accountNumber: "Số tài khoản",
+      accountName: "Chủ tài khoản",
+      amount: "Số tiền",
+      content: "Nội dung chuyển khoản",
+      keepContent: "Chuyển đúng số tiền và nội dung để cửa hàng nhận ra đơn.",
+      dueAt: (time: string) => `Chuyển trước ${time}. Quá hạn, đơn tự huỷ.`,
+      overdue:
+        "Đã quá hạn chuyển khoản, đơn sẽ tự huỷ trong ít phút. Không chuyển tiền cho đơn này nữa.",
+    },
+    lookup: {
+      link: "Tra cứu đơn",
+      title: "Tra cứu đơn hàng",
+      description: "Nhập mã đơn và số điện thoại đã dùng khi đặt hàng.",
+      submit: "Xem đơn hàng",
+      pending: "Đang tìm…",
+      failed: "Chưa tra cứu được. Kiểm tra kết nối rồi thử lại.",
+      invalid: {
+        code: "Mã đơn gồm DH và 8 chữ hoặc số, vd. DH7K2M9QXW.",
+        phone: "Nhập số di động Việt Nam, vd. 0901234567.",
+      },
+    },
+    cancel: {
+      open: "Huỷ đơn",
+      question: "Huỷ đơn hàng này?",
+      alreadyPaid: "Nếu đã chuyển tiền thì giữ đơn và chờ cửa hàng xác nhận.",
+      confirm: "Huỷ đơn",
+      keep: "Giữ đơn",
+      pending: "Đang huỷ…",
+      done: "Đã huỷ đơn hàng.",
+      /** Không biết đã huỷ hay chưa: không được báo là thất bại. */
+      failed:
+        "Chưa rõ đơn đã huỷ chưa. Kiểm tra kết nối rồi bấm Huỷ đơn lần nữa.",
+    },
+    error: {
+      invalid: "Mã đơn hoặc số điện thoại chưa đúng dạng.",
+      notFound: "Không tìm thấy đơn. Kiểm tra lại mã đơn và số điện thoại.",
+      cannotCancel: "Cửa hàng đã xử lý đơn nên không tự huỷ được.",
+      stalePage: "Trang đã có bản mới. Tải lại trang rồi thử lại.",
+    },
+  },
+
   footer: {
     categories: "Danh mục sản phẩm",
   },

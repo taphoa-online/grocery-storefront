@@ -112,9 +112,12 @@ describe("isNotFound", () => {
   const error = (status: number, code: string) =>
     new ApiError({ status, code, traceId: null })
 
-  it.each(["PRODUCT_NOT_FOUND", "CATEGORY_NOT_FOUND"])("404 %s", (code) => {
-    expect(isNotFound(error(404, code))).toBe(true)
-  })
+  it.each(["PRODUCT_NOT_FOUND", "CATEGORY_NOT_FOUND", "ORDER_NOT_FOUND"])(
+    "404 %s",
+    (code) => {
+      expect(isNotFound(error(404, code))).toBe(true)
+    }
+  )
 
   it.each([
     ["404 của proxy", error(404, "UNEXPECTED_RESPONSE")],
