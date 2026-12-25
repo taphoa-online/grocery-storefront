@@ -55,6 +55,8 @@ src/
   "Thử lại" và mã tra cứu.
 - **Cache**: mỗi hàm `use cache` khai `cacheLife` ngay trong hàm. Tách hàm gọi API thường (test được) khỏi hàm bọc
   `use cache` (mỏng, không test). Không đưa dữ liệu riêng của một khách vào `use cache`.
+- **Giỏ hàng**: sửa giỏ chỉ bằng Server Action (`features/cart/actions.ts`), nơi Next chống CSRF; Route Handler chỉ đọc.
+  Action không trả mã giỏ, kiểm lại mọi đầu vào. Component gọi action qua `settleCart` để giỏ dùng chung được cập nhật.
 - **Ảnh**: `ProductImage`, không dùng thẳng `<img>` hay `next/image` cho ảnh sản phẩm; luôn có `sizes` (DESIGN.md 2.6).
 - **Thiết kế**: chỉ dùng token trong `DESIGN.md`, không dùng màu mặc định của Tailwind (`zinc-*`…) hay mã màu trong
   component. Đổi thiết kế → sửa `DESIGN.md` trước. Không có giao diện tối.
@@ -80,12 +82,14 @@ Phần 3 của `~/.claude/feature-checklist.md`. Mỗi khi review ra lỗi hoặ
 - `cacheLife`: khi backend sống, `expire` mới là độ cũ tối đa, không phải `revalidate`. Khi backend chết, trang
   `ensureStatic` còn người xem thì hiện dữ liệu cũ **không giới hạn** (Next gia hạn bản cũ sau mỗi lần tải lại lỗi, đã
   thử 400 giây) — đã duyệt. Trang chủ thì báo lỗi sau khoảng `revalidate`, mã HTTP vẫn 200.
-- Trang `ensureStatic` không được có `connection()` kể cả trong layout. Trang chủ (`(home)`) và trang hàng (`(shop)`)
-  vì vậy có layout riêng, mỗi bên tự đọc danh mục cho chân trang.
+- Trang `ensureStatic` không được có `connection()` kể cả trong layout. Trang hàng (`(shop)`) vì vậy có layout
+  riêng; trang chủ (`(home)`) và giỏ hàng (`(order)`) dùng `RequestTimeShell`.
 - Trang `ensureStatic` gọi `notFound()` trả đúng mã 404, nhưng nội dung "Không tìm thấy" do trình duyệt vẽ: xem bằng
   `curl` chỉ thấy khung trống, phải kiểm bằng trình duyệt.
 - Trên macOS, `/danh-muc/BIA` và `/danh-muc/bia` dùng chung một tệp cache (ổ đĩa không phân biệt hoa thường) nên có thể
   trả nhầm kết quả của nhau. Ổ đĩa Linux thông thường có phân biệt nên không gặp.
+- Next giữ nguyên trạng thái trang đã rời đi (tối đa 3 trang), bấm "quay lại" không tải lại dữ liệu và effect chạy lại với
+  dữ liệu cũ. Dữ liệu sửa được để trong store dùng chung (`cart-store.ts`); câu báo tạm xoá trong cleanup của effect.
 - `images.maximumResponseBody` phải ≥ 5.242.880 (giới hạn tải lên của backend). Đặt 5.000.000 như ví dụ trong docs của
   Next thì ảnh sát 5MB lỗi 413.
 - `next/image` không gọi được địa chỉ IP nội bộ (400) → ảnh đi qua rewrite `/api/images/*`, chỉ mở đường này, không mở cả
