@@ -116,6 +116,7 @@ Chỉ có giao diện sáng, như CMS.
 
 ### 2.3 Khung trang và lưới
 
+- Đầu trang dưới 416px không đủ chỗ cho "Tra cứu đơn": liên kết này chỉ còn ở chân trang (chân trang luôn có).
 - Khung rộng tối đa **1280px** tính cả đệm hai bên, căn giữa. Đệm 16px (dưới 640px), 24px (từ 640px), 32px (từ 1024px).
 - Vùng lớn cách nhau 32px trên điện thoại, 48px từ 1024px.
 - Lưới sản phẩm, khe ngang 16px, khe dọc 24px:
@@ -169,6 +170,7 @@ Chỉ có giao diện sáng, như CMS.
 |---|---|---|---|
 | primary | `brand-600` → hover `brand-700` → nhấn `brand-800` | trắng | — |
 | secondary | trắng → hover `surface-2` | `ink` | `border-input` |
+| danger | `danger-strong` → hover `danger-fg` | trắng | — |
 
 Focus: vòng 2px `brand-600`, cách 2px, áp dụng cho mọi phần tử bấm được.
 
@@ -217,7 +219,10 @@ màn hình (`role="status"`, lỗi dùng `role="alert"`).
 
 **Form đặt hàng**: một cột, tối đa 640px. Gửi lỗi thì focus vào ô sai đầu tiên và giữ nguyên mọi thứ đã nhập.
 
-**Mã QR chuyển khoản**: 240px, đen trên trắng, viền trắng 4 ô, luôn kèm số tài khoản, số tiền, nội dung bằng chữ.
+**Mã QR chuyển khoản**: 240px, đen trên trắng, viền trắng 4 ô, luôn kèm số tài khoản, số tiền, nội dung bằng chữ,
+chạm vào là chọn hết để sao chép. Quá hạn chuyển khoản thì không hiện mã nữa.
+
+**Huỷ đơn**: nút secondary; bấm thì hỏi lại ngay tại chỗ, nút danger "Huỷ đơn" cạnh nút "Giữ đơn".
 
 **Phân trang**: liên kết thật, tối đa 7 ô như CMS, trang hiện tại nền `brand-100` + `aria-current`. Một trang thì ẩn.
 
@@ -259,7 +264,7 @@ Duyệt ngày 2026-12-24. Mục "tạm chốt" vẫn cần chủ cửa hàng ho�
 |---|---|---|---|
 | 1 | Giá, còn hàng hiện chậm bao lâu? | Thường khoảng 1 phút, tối đa 5 phút. Backend lỗi: trang danh mục, sản phẩm đã có người xem vẫn hiện dữ liệu cũ, có thể quá 5 phút; trang khác báo lỗi kèm "Thử lại" | **Tạm chốt** |
 | 2 | Tên, logo | Chữ "Tạp hoá Online"; favicon chữ "T" trắng trên nền `brand-600` | Chốt, thay khi có logo |
-| 3 | Chân trang | Tên cửa hàng và liên kết các danh mục gốc. Địa chỉ, điện thoại, chính sách: chưa có | **Tạm chốt** |
+| 3 | Chân trang | Tên cửa hàng, liên kết các danh mục gốc và "Tra cứu đơn". Địa chỉ, điện thoại, chính sách: chưa có | **Tạm chốt** |
 | 4 | Trang chủ | Dải danh mục; tối đa 6 danh mục gốc đầu tiên, mỗi mục 4–5 sản phẩm mới nhất và "Xem tất cả"; mục trống thì ẩn | Chốt |
 | 5 | Nút ở trang sản phẩm | Ô số lượng và "Thêm vào giỏ"; hết hàng thì khoá nút. Chưa có nút thêm nhanh trên thẻ sản phẩm | Chốt (2026-12-25) |
 | 6 | Sản phẩm hết hàng | Giữ nguyên vị trí, badge "Hết hàng", vẫn xem được chi tiết | Chốt |
