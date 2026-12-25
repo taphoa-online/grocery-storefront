@@ -57,6 +57,8 @@ src/
   `use cache` (mỏng, không test). Không đưa dữ liệu riêng của một khách vào `use cache`.
 - **Giỏ hàng**: sửa giỏ chỉ bằng Server Action (`features/cart/actions.ts`), nơi Next chống CSRF; Route Handler chỉ đọc.
   Action không trả mã giỏ, kiểm lại mọi đầu vào. Component gọi action qua `settleCart` để giỏ dùng chung được cập nhật.
+- **Đặt hàng**: yêu cầu chưa rõ kết quả (mất mạng, quá giờ, 5xx) thì khoá form và gửi lại **đúng** yêu cầu cũ, cùng
+  `idempotencyKey`; lỗi chắc chắn chưa ghi thì lần sau dùng khoá mới. Không báo "thất bại" khi chưa biết chắc.
 - **Đơn hàng**: số điện thoại chỉ nằm trong body và cookie `HttpOnly` (`order-session.ts`), không lên đường dẫn hay log.
   Mã QR vẽ bằng `uqr` ở server.
 - **Ảnh**: `ProductImage`, không dùng thẳng `<img>` hay `next/image` cho ảnh sản phẩm; luôn có `sizes` (DESIGN.md 2.6).
@@ -92,6 +94,8 @@ Phần 3 của `~/.claude/feature-checklist.md`. Mỗi khi review ra lỗi hoặ
   trả nhầm kết quả của nhau. Ổ đĩa Linux thông thường có phân biệt nên không gặp.
 - Next giữ nguyên trạng thái trang đã rời đi (tối đa 3 trang), bấm "quay lại" không tải lại dữ liệu và effect chạy lại với
   dữ liệu cũ. Dữ liệu sửa được để trong store dùng chung (`cart-store.ts`); câu báo tạm xoá trong cleanup của effect.
+- Các trang cùng layout nằm chung một `<main>`, trang đã rời đi chỉ bị ẩn: script kiểm giao diện phải lọc phần tử đang
+  hiện (`checkVisibility()`), không thì bấm nhầm nút của trang khác.
 - `images.maximumResponseBody` phải ≥ 5.242.880 (giới hạn tải lên của backend). Đặt 5.000.000 như ví dụ trong docs của
   Next thì ảnh sát 5MB lỗi 413.
 - `next/image` không gọi được địa chỉ IP nội bộ (400) → ảnh đi qua rewrite `/api/images/*`, chỉ mở đường này, không mở cả
