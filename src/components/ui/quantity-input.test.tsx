@@ -61,6 +61,18 @@ describe("QuantityInput", () => {
     expect(input).toHaveValue("5")
   })
 
+  it("bên ngoài đổi số khi đang gõ → hiện số bên ngoài", async () => {
+    const field = (value: number) => (
+      <QuantityInput name="Bia" value={value} onChange={() => {}} />
+    )
+    const { rerender } = render(field(9))
+    const input = screen.getByRole("textbox")
+    await userEvent.clear(input)
+    await userEvent.type(input, "9")
+    rerender(field(2))
+    expect(input).toHaveValue("2")
+  })
+
   it("disabled → khoá cả ba", () => {
     const { input, minus, plus } = setup(5, true)
     for (const element of [input, minus, plus]) expect(element).toBeDisabled()
