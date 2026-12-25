@@ -80,10 +80,14 @@ export function isOutcomeUnknown(error: unknown): boolean {
   )
 }
 
-const NOT_FOUND_CODES = new Set(["PRODUCT_NOT_FOUND", "CATEGORY_NOT_FOUND"])
+const NOT_FOUND_CODES = new Set([
+  "PRODUCT_NOT_FOUND",
+  "CATEGORY_NOT_FOUND",
+  "ORDER_NOT_FOUND",
+])
 
 /**
- * Nội dung thật sự không tồn tại với khách → trang 404. 404 khác (sai địa chỉ API, trang HTML của proxy) là sự cố,
+ * Nội dung thật sự không tồn tại với khách → trang 404, form tra cứu đơn. 404 khác (sai địa chỉ API, trang HTML của proxy) là sự cố,
  * không được coi là "không tìm thấy", nếu không cả cửa hàng sẽ biến mất khỏi công cụ tìm kiếm khi cấu hình sai.
  */
 export function isNotFound(error: unknown): boolean {

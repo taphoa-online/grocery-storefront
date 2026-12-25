@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { categoryHref, productHref } from "@/lib/routes"
+import { categoryHref, orderHref, productHref } from "@/lib/routes"
 
 describe("categoryHref", () => {
   it.each([
@@ -15,6 +15,11 @@ describe("categoryHref", () => {
 it("slug lạ không đổi được đường dẫn", () => {
   expect(categoryHref("../a?b")).toBe("/danh-muc/..%2Fa%3Fb")
   expect(productHref("a/b")).toBe("/san-pham/a%2Fb")
+})
+
+it("orderHref", () => {
+  expect(orderHref("DH7K2M9QXW")).toBe("/don-hang/DH7K2M9QXW")
+  expect(orderHref("a/b")).toBe("/don-hang/a%2Fb")
 })
 
 it("productHref", () => {
