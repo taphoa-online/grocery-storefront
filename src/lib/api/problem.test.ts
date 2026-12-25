@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { ApiError } from "@/lib/api/api-error"
 import {
   isNotFound,
+  isOutcomeUnknown,
   parseProblem,
   toTransportErrorInfo,
 } from "@/lib/api/problem"
@@ -14,7 +15,27 @@ describe("parseProblem", () => {
       status: 404,
       code: "PRODUCT_NOT_FOUND",
       traceId: "4f1c-a",
+      errors: [],
     })
+  })
+
+  it("giữ errors[], bỏ phần tử hỏng và trường thừa", () => {
+    const errors = [
+      { field: "quantity", reason: "MAX", params: { max: 3 }, message: "x" },
+      { field: "phone", reason: "REQUIRED", params: null },
+      { field: "thiếu reason" },
+      { field: 1, reason: "MAX" },
+      null,
+      "x",
+    ]
+    expect(parseProblem(422, { code: "X", errors }, "req").errors).toEqual([
+      { field: "quantity", reason: "MAX", params: { max: 3 } },
+      { field: "phone", reason: "REQUIRED", params: {} },
+    ])
+  })
+
+  it.each([[undefined], [null], ["x"], [{}]])("errors %j → []", (errors) => {
+    expect(parseProblem(400, { code: "X", errors }, "req").errors).toEqual([])
   })
 
   it.each([
@@ -40,6 +61,7 @@ describe("parseProblem", () => {
       status: 502,
       code: "UNEXPECTED_RESPONSE",
       traceId: "req",
+      errors: [],
     })
   })
 })
@@ -57,6 +79,32 @@ describe("toTransportErrorInfo", () => {
       code,
       traceId: "req",
     })
+  })
+})
+
+describe("isOutcomeUnknown", () => {
+  const error = (status: number, code: string) =>
+    new ApiError({ status, code, traceId: null })
+
+  it.each([
+    ["mất mạng", error(0, "NETWORK_ERROR")],
+    ["quá giờ", error(0, "TIMEOUT")],
+    ["500", error(500, "INTERNAL_ERROR")],
+    ["200 nhưng body lạ", error(200, "UNEXPECTED_RESPONSE")],
+    ["4xx của proxy", error(429, "UNEXPECTED_RESPONSE")],
+    ["không phải ApiError", new Error("x")],
+    ["null", null],
+  ])("%s → chưa rõ", (_, value) => {
+    expect(isOutcomeUnknown(value)).toBe(true)
+  })
+
+  it.each([
+    [400, "VALIDATION_FAILED"],
+    [409, "ORDER_QUOTE_CHANGED"],
+    [422, "CART_STOCK_INSUFFICIENT"],
+    [499, "X"],
+  ])("%i %s → chắc chắn chưa ghi", (status, code) => {
+    expect(isOutcomeUnknown(error(status, code))).toBe(false)
   })
 })
 

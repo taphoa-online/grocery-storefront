@@ -73,3 +73,69 @@ describe("createApi.get", () => {
     })
   })
 })
+
+describe("createApi.request", () => {
+  const URL_ITEM = `${API}/api/cart/items/bia`
+
+  it("PUT: gửi body JSON và header riêng, trả cả header", async () => {
+    server.use(
+      http.put(URL_ITEM, async ({ request }) =>
+        HttpResponse.json(
+          {
+            body: await request.json(),
+            type: request.headers.get("Content-Type"),
+            token: request.headers.get("X-Cart-Token"),
+          },
+          { headers: { "X-Cart-Token": "moi" } }
+        )
+      )
+    )
+    const { data, headers } = await api.request({
+      method: "PUT",
+      segments: ["api", "cart", "items", "bia"],
+      body: { quantity: 3 },
+      headers: { "X-Cart-Token": "cu" },
+    })
+    expect(data).toEqual({
+      body: { quantity: 3 },
+      type: "application/json",
+      token: "cu",
+    })
+    expect(headers.get("X-Cart-Token")).toBe("moi")
+  })
+
+  it("DELETE không có body thì không gửi Content-Type", async () => {
+    server.use(
+      http.delete(URL_ITEM, async ({ request }) =>
+        HttpResponse.json([
+          await request.text(),
+          request.headers.get("Content-Type"),
+        ])
+      )
+    )
+    const { data } = await api.request({
+      method: "DELETE",
+      segments: ["api", "cart", "items", "bia"],
+    })
+    expect(data).toEqual(["", null])
+  })
+
+  it("ApiError giữ errors[]", async () => {
+    const errors = [{ field: "quantity", reason: "MAX", params: { max: 3 } }]
+    server.use(
+      http.put(URL_ITEM, () =>
+        HttpResponse.json(
+          { code: "CART_STOCK_INSUFFICIENT", errors },
+          { status: 422 }
+        )
+      )
+    )
+    await expect(
+      api.request({
+        method: "PUT",
+        segments: ["api", "cart", "items", "bia"],
+        body: { quantity: 9 },
+      })
+    ).rejects.toMatchObject({ code: "CART_STOCK_INSUFFICIENT", errors })
+  })
+})
