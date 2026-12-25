@@ -129,7 +129,7 @@ Chỉ có giao diện sáng, như CMS.
 
 ```
 ┌──────────────────────────────────────────────┐
-│ Tạp hoá Online            Danh mục           │  đầu trang 64px, nền trắng, hairline dưới, dính khi cuộn
+│ Tạp hoá Online       Tra cứu đơn  Giỏ hàng 2 │  đầu trang 64px, nền trắng, hairline dưới, dính khi cuộn
 ├──────────────────────────────────────────────┤
 │ (Đồ uống) (Gia vị) (Bánh kẹo) (Mì gói)  →    │  dải danh mục
 │                                              │
@@ -194,11 +194,30 @@ Focus: vòng 2px `brand-600`, cách 2px, áp dụng cho mọi phần tử bấm 
 Mô tả…
 ```
 
-- Từ 1024px: ảnh bên trái tối đa 640px, cột phải 360px dính khi cuộn. Dưới đó một cột. Thanh giá và
-  nút dính dưới màn hình: thêm cùng giỏ hàng.
+- Từ 1024px: ảnh bên trái tối đa 640px, cột phải 360px dính khi cuộn. Dưới đó một cột, giá, số lượng
+  và nút "Thêm vào giỏ" nằm ở thanh dính dưới màn hình.
 - Ảnh nhỏ 64px, vùng bấm đủ 44px, ảnh đang xem viền 2px `brand-600` + `aria-current`. Một ảnh thì không hiện dải ảnh nhỏ.
 - "Còn hàng" badge success, "Hết hàng" badge neutral. Không hiện số tồn (API không trả).
 - Không có mô tả hoặc thương hiệu thì bỏ hẳn vùng đó, không ghi "Đang cập nhật".
+
+**Ô nhập**: cao 44px, bo 8px, viền `border-input`, chữ 16px (nhỏ hơn thì iPhone tự phóng to trang). Nhãn luôn hiện phía
+trên, không dùng placeholder thay nhãn; ô không bắt buộc ghi "(không bắt buộc)". Lỗi: viền `danger-strong`, câu lỗi
+`danger-fg` ngay dưới ô, nối bằng `aria-describedby`.
+
+**Ô số lượng**: nút −, ô số, nút +, mỗi phần cao 44px, chung một viền bo 8px. Gõ được trực tiếp, từ 1 đến 99; số không hợp lệ
+thì trả về số cũ khi rời ô. Nút − khoá ở 1: bỏ món bằng nút "Bỏ" riêng, không bỏ nhầm khi giảm.
+
+**Khối thông báo**: bo 8px, nền và chữ theo trạng thái (1.3), nằm cạnh chỗ vừa bấm, không dùng toast tự tắt. Đọc được bằng trình đọc
+màn hình (`role="status"`, lỗi dùng `role="alert"`).
+
+**Dòng trong giỏ**: ảnh 80px, tên (liên kết), giá và đơn vị, ô số lượng, thành tiền, nút "Bỏ". Giá đổi: giá cũ gạch ngang kèm chữ
+"Giá vừa đổi". Món chưa mua được: khối thông báo warning ngay dưới tên, không có thành tiền. Không làm mờ dòng.
+
+**Bảng tiền**: tiền hàng, phí giao, tổng cộng (`price-lg`). Từ 1024px nằm cột phải 360px, dính khi cuộn. Mọi số lấy từ backend.
+
+**Form đặt hàng**: một cột, tối đa 640px. Gửi lỗi thì focus vào ô sai đầu tiên và giữ nguyên mọi thứ đã nhập.
+
+**Mã QR chuyển khoản**: 240px, đen trên trắng, viền trắng 4 ô, luôn kèm số tài khoản, số tiền, nội dung bằng chữ.
 
 **Phân trang**: liên kết thật, tối đa 7 ô như CMS, trang hiện tại nền `brand-100` + `aria-current`. Một trang thì ẩn.
 
@@ -219,6 +238,9 @@ Mô tả…
 | Không tìm thấy (`PRODUCT_NOT_FOUND`, `CATEGORY_NOT_FOUND`, sai đường dẫn) | HTTP 404: "Không tìm thấy trang này." · "Sản phẩm hoặc danh mục có thể đã ngừng bán." · nút "Về trang chủ" |
 | Lỗi máy chủ, mất mạng, quá giờ | "Chưa tải được trang." · "Kiểm tra kết nối rồi thử lại." · nút "Thử lại" · "Mã tra cứu: …" khi có |
 | Thiếu ảnh | Mục 2.6 |
+| Giỏ trống | "Giỏ hàng đang trống." + nút "Xem sản phẩm" |
+| Đang gửi | Nút khoá và đổi chữ ("Đang thêm…", "Đang đặt hàng…"), phần còn lại của trang vẫn dùng được |
+| Chưa rõ kết quả đặt hàng (mất mạng, quá giờ) | Khoá form, giữ thông tin, nút "Thử lại" gửi đúng yêu cầu cũ. Không báo "đặt hàng thất bại" vì đơn có thể đã tạo |
 
 Rẽ nhánh theo `code`, không hiện `detail` của backend.
 
@@ -239,7 +261,21 @@ Duyệt ngày 2026-12-24. Mục "tạm chốt" vẫn cần chủ cửa hàng ho�
 | 2 | Tên, logo | Chữ "Tạp hoá Online"; favicon chữ "T" trắng trên nền `brand-600` | Chốt, thay khi có logo |
 | 3 | Chân trang | Tên cửa hàng và liên kết các danh mục gốc. Địa chỉ, điện thoại, chính sách: chưa có | **Tạm chốt** |
 | 4 | Trang chủ | Dải danh mục; tối đa 6 danh mục gốc đầu tiên, mỗi mục 4–5 sản phẩm mới nhất và "Xem tất cả"; mục trống thì ẩn | Chốt |
-| 5 | Nút ở trang sản phẩm khi chưa có giỏ | Không có nút, chỉ hiện giá và "Còn hàng" / "Hết hàng" | Chốt, thêm nút cùng giỏ hàng |
+| 5 | Nút ở trang sản phẩm | Ô số lượng và "Thêm vào giỏ"; hết hàng thì khoá nút. Chưa có nút thêm nhanh trên thẻ sản phẩm | Chốt (2026-12-25) |
 | 6 | Sản phẩm hết hàng | Giữ nguyên vị trí, badge "Hết hàng", vẫn xem được chi tiết | Chốt |
 | 7 | Sắp xếp, lọc | Chưa có. Mới thêm đứng trước; thu hẹp bằng danh mục con | Chốt |
 | 8 | Đường dẫn | `/danh-muc/<slug>`, `/san-pham/<slug>`, trang sau: `/danh-muc/<slug>/trang/<số>` | Chốt trước khi ra mắt |
+
+Giỏ hàng và đặt hàng, duyệt ngày 2026-12-25:
+
+| # | Câu hỏi | Quyết định | Trạng thái |
+|---|---|---|---|
+| 9 | Khách liên hệ cửa hàng bằng cách nào? | Chưa có số điện thoại hay Zalo, nên câu lỗi chưa nhắc "liên hệ cửa hàng" | **Phải có trước khi mở bán** |
+| 10 | Khu vực giao | Chưa giới hạn, một mức phí. Không hứa thời gian giao | **Tạm chốt** |
+| 11 | Tỉnh, phường | Khách gõ, có tự điền của trình duyệt | Chốt |
+| 12 | Sau khi bấm "Thêm vào giỏ" | Ở lại trang, báo "Đã thêm vào giỏ" kèm liên kết "Xem giỏ hàng" | Chốt |
+| 13 | Số trên biểu tượng giỏ | Số món, không phải tổng số lượng | Chốt |
+| 14 | Cách thanh toán chọn sẵn | Trả tiền khi nhận hàng (COD) | Chốt |
+| 15 | Nhớ đơn trên máy khách | 24 giờ, sau đó nhập lại số điện thoại | Chốt |
+| 16 | Nhớ tên, địa chỉ cho lần sau | Không, chờ tính năng tài khoản | Chốt |
+| 17 | Câu về dữ liệu cá nhân ở form đặt hàng | "Thông tin chỉ dùng để giao đơn hàng này." | **Tạm chốt**, cần người am hiểu luật xác nhận |
