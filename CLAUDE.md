@@ -57,6 +57,8 @@ src/
   `use cache` (mỏng, không test). Không đưa dữ liệu riêng của một khách vào `use cache`.
 - **Giỏ hàng**: sửa giỏ chỉ bằng Server Action (`features/cart/actions.ts`), nơi Next chống CSRF; Route Handler chỉ đọc.
   Action không trả mã giỏ, kiểm lại mọi đầu vào. Component gọi action qua `settleCart` để giỏ dùng chung được cập nhật.
+- **Đơn hàng**: số điện thoại chỉ nằm trong body và cookie `HttpOnly` (`order-session.ts`), không lên đường dẫn hay log.
+  Mã QR vẽ bằng `uqr` ở server.
 - **Ảnh**: `ProductImage`, không dùng thẳng `<img>` hay `next/image` cho ảnh sản phẩm; luôn có `sizes` (DESIGN.md 2.6).
 - **Thiết kế**: chỉ dùng token trong `DESIGN.md`, không dùng màu mặc định của Tailwind (`zinc-*`…) hay mã màu trong
   component. Đổi thiết kế → sửa `DESIGN.md` trước. Không có giao diện tối.
@@ -95,5 +97,7 @@ Phần 3 của `~/.claude/feature-checklist.md`. Mỗi khi review ra lỗi hoặ
 - `next/image` không gọi được địa chỉ IP nội bộ (400) → ảnh đi qua rewrite `/api/images/*`, chỉ mở đường này, không mở cả
   `/api`. Không bật `dangerouslyAllowLocalIP`.
 - Rewrite chốt `API_BASE_URL` lúc **build**, dữ liệu đọc biến này lúc **chạy**: hai lúc phải cùng giá trị.
+- Trang đọc cookie rồi gọi API cũng phải `await connection()` trước: không thì Next dựng trước trang lúc khách sắp bấm vào,
+  gặp `crypto.randomUUID()` của `X-Request-Id` và ghi lỗi giả vào log máy chủ (chỉ thấy ở bản build).
 - Vitest không chạy được Server Component `async` → trang kiểm bằng `npm run build` và chạy thật.
 - Chạy chuỗi kiểm tra bằng `&&`, không dùng `;` — lỗi ở giữa phải dừng trước khi commit.
