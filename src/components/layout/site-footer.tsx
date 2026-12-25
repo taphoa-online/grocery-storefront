@@ -1,10 +1,10 @@
 import Link from "next/link"
 
-import { categoryHref } from "@/lib/routes"
+import { categoryHref, ORDERS_HREF } from "@/lib/routes"
 import { t } from "@/locales"
 
 /**
- * Chân trang (DESIGN.md Phần 3, câu 3): tên cửa hàng và danh mục gốc. Không có danh mục thì chỉ hiện tên.
+ * Chân trang (DESIGN.md Phần 3, câu 3): danh mục gốc, tra cứu đơn, tên cửa hàng. Không có danh mục thì bỏ phần đó.
  * Địa chỉ, điện thoại, chính sách: chưa có.
  */
 export function SiteFooter({
@@ -31,6 +31,12 @@ export function SiteFooter({
             </ul>
           </nav>
         )}
+        <Link
+          href={ORDERS_HREF}
+          className="inline-flex min-h-11 items-center self-start rounded-sm hover:underline"
+        >
+          {t.order.lookup.link}
+        </Link>
         <p>{t.app.name}</p>
       </div>
     </footer>
