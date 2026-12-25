@@ -4,10 +4,13 @@ const MAX_LENGTH = 120
 
 /**
  * Slug trên đường dẫn → slug hợp lệ, hoặc `null` để trang trả 404 mà không gọi API. Slug giữ chỗ lúc build
- * (`PLACEHOLDER`) cũng không hợp lệ nên build không cần backend.
+ * (`PLACEHOLDER`) cũng không hợp lệ nên build không cần backend. Cũng dùng kiểm đầu vào của Server Action nên nhận mọi
+ * kiểu.
  */
-export function parseSlug(raw: string): string | null {
-  return raw.length <= MAX_LENGTH && SLUG.test(raw) ? raw : null
+export function parseSlug(raw: unknown): string | null {
+  return typeof raw === "string" && raw.length <= MAX_LENGTH && SLUG.test(raw)
+    ? raw
+    : null
 }
 
 /**

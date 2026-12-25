@@ -64,6 +64,60 @@ export const vi = {
     showImage: (position: number) => `Xem ảnh ${position}`,
   },
 
+  cart: {
+    title: "Giỏ hàng",
+    linkWithCount: (count: number) => `Giỏ hàng, ${count} món`,
+    addToCart: "Thêm vào giỏ",
+    adding: "Đang thêm…",
+    added: "Đã thêm vào giỏ.",
+    /** Giá trên trang sản phẩm đã cũ; `price` là giá đang bán. */
+    priceNow: (price: string) => `Giá vừa đổi, hiện là ${price}.`,
+    view: "Xem giỏ hàng",
+    empty: "Giỏ hàng đang trống.",
+    browse: "Xem sản phẩm",
+    quantityOf: (quantity: number) => `Số lượng: ${quantity}`,
+    changeTo: (quantity: number) => `Đổi thành ${quantity}`,
+    saving: "Đang lưu…",
+    remove: "Bỏ",
+    removeItem: (name: string) => `Bỏ ${name} khỏi giỏ`,
+    removing: "Đang bỏ…",
+    removed: (name: string) => `Đã bỏ ${name} khỏi giỏ.`,
+    oldPrice: "Giá cũ",
+    priceChanged: "Giá vừa đổi",
+    summary: "Tiền hàng",
+    subtotal: "Tiền hàng",
+    shippingExcluded: "Chưa gồm phí giao hàng.",
+    notReady: "Có món chưa mua được, chưa tính vào tiền hàng.",
+    problem: {
+      notEnough: "Không còn đủ số lượng này. Giảm số lượng để mua.",
+      outOfStock: "Món này đang hết hàng.",
+      unavailable: "Món này đã ngừng bán.",
+    },
+    error: {
+      onlyLeft: (max: number) => `Chỉ còn ${max}.`,
+      onlyLeftWithCart: (max: number) =>
+        `Chỉ còn ${max}, tính cả số đã có trong giỏ.`,
+      notEnough: "Không còn đủ số lượng này. Giảm số lượng rồi thử lại.",
+      outOfStock: "Món này vừa hết hàng.",
+      tooManyItems: "Giỏ đã đầy. Bỏ bớt món rồi thêm lại.",
+      tooManyOfItem: "Món này trong giỏ đã gần mức tối đa. Giảm số lượng thêm.",
+      unavailable: "Món này đã ngừng bán.",
+      notInCart: "Món này không còn trong giỏ.",
+      stalePage: "Trang đã có bản mới. Tải lại trang rồi thử lại.",
+      /** Không biết đã ghi hay chưa: không được báo là thất bại. */
+      unknown: {
+        add: "Chưa rõ đã thêm vào giỏ chưa. Bấm Thử lại, món không bị cộng hai lần.",
+        update: "Chưa lưu được số lượng. Kiểm tra kết nối rồi thử lại.",
+        remove: "Chưa bỏ được món này. Kiểm tra kết nối rồi bấm Bỏ lần nữa.",
+      },
+      failed: {
+        add: "Chưa thêm được vào giỏ. Tải lại trang rồi thử lại.",
+        update: "Chưa lưu được số lượng. Tải lại trang rồi thử lại.",
+        remove: "Chưa bỏ được món này. Tải lại trang rồi thử lại.",
+      },
+    },
+  },
+
   footer: {
     categories: "Danh mục sản phẩm",
   },

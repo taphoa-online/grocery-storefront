@@ -27,4 +27,11 @@ describe("parseSlug", () => {
   ])("%j → null", (slug) => {
     expect(parseSlug(slug)).toBeNull()
   })
+
+  it.each([[undefined], [null], [1], [["bia"]], [{ length: 1 }]])(
+    "không phải chuỗi: %j → null",
+    (raw) => {
+      expect(parseSlug(raw)).toBeNull()
+    }
+  )
 })
