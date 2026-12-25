@@ -118,7 +118,62 @@ export const vi = {
     },
   },
 
+  checkout: {
+    title: "Thanh toán",
+    summary: "Đơn hàng của bạn",
+    submit: "Đặt hàng",
+    pending: "Đang đặt hàng…",
+    opening: "Đặt hàng thành công. Đang mở đơn hàng…",
+    backToCart: "Về giỏ hàng",
+    privacy: "Thông tin chỉ dùng để giao đơn hàng này.",
+    freeShippingGap: (amount: string) =>
+      `Mua thêm ${amount} để được miễn phí giao hàng.`,
+    /** Khách tải lại trang khi chưa biết kết quả, giỏ đã trống. */
+    maybePlaced:
+      "Lần đặt hàng vừa rồi chưa nhận được kết quả, nhưng giỏ đã trống nên đơn có thể đã được đặt. Đừng vội đặt lại.",
+    field: {
+      recipientName: "Họ tên người nhận",
+      phone: "Số điện thoại",
+      addressLine: "Số nhà, tên đường",
+      ward: "Phường, xã",
+      province: "Tỉnh, thành phố",
+      note: "Ghi chú cho cửa hàng",
+    },
+    required: {
+      recipientName: "Nhập họ tên người nhận.",
+      addressLine: "Nhập số nhà, tên đường.",
+      ward: "Nhập phường hoặc xã.",
+      province: "Nhập tỉnh hoặc thành phố.",
+      note: "Nhập ghi chú.",
+    },
+    phoneInvalid: "Nhập số di động Việt Nam, vd. 0901234567.",
+    tooLong: (max: number) => `Tối đa ${max} ký tự. Rút ngắn lại.`,
+    badCharacters: "Có ký tự không dùng được. Xoá rồi gõ lại.",
+    paymentMethod: "Cách thanh toán",
+    paymentHint: {
+      COD: "Trả tiền cho người giao hàng.",
+      BANK_TRANSFER: "Mã QR và số tài khoản hiện ra sau khi đặt hàng.",
+    },
+    error: {
+      invalid: "Có thông tin chưa đúng. Kiểm tra lại các ô rồi đặt hàng.",
+      cartEmpty: "Giỏ hàng đang trống.",
+      cartNotReady:
+        "Có món vừa hết hàng hoặc ngừng bán. Xem lại giỏ hàng để đặt tiếp.",
+      quoteChanged:
+        "Giá hoặc giỏ hàng vừa thay đổi. Xem lại số tiền rồi bấm Đặt hàng lần nữa.",
+      methodUnavailable:
+        "Cách thanh toán vừa chọn không còn dùng được. Chọn lại rồi đặt hàng.",
+      tooManyOrders:
+        "Số điện thoại này đang có nhiều đơn chờ xác nhận. Chờ cửa hàng xác nhận rồi đặt tiếp.",
+      stalePage: "Trang đã có bản mới. Tải lại trang rồi thử lại.",
+      unknown:
+        "Chưa rõ đơn đã được đặt chưa. Bấm Thử lại, đơn không bị đặt hai lần.",
+      failed: "Chưa đặt được hàng. Bấm Đặt hàng lần nữa.",
+    },
+  },
+
   order: {
+    placed: "Đặt hàng thành công.",
     title: "Đơn hàng",
     titleOf: (code: string) => `Đơn hàng ${code}`,
     keepCode: "Lưu lại mã đơn để tra cứu sau.",
