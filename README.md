@@ -29,6 +29,19 @@ Mở http://localhost:3000
 | Build production | `npm run build` |
 | Chạy bản build | `npm start` |
 
+## Khi deploy
+
+- **HTTPS bắt buộc**: cookie giỏ hàng là `__Host-cart`, trình duyệt chỉ nhận qua https (trừ `localhost`).
+- **Reverse proxy** phải chuyển đúng tên miền khách thấy trong `Host` hoặc `X-Forwarded-Host`. Sai thì Next từ chối mọi
+  thao tác giỏ hàng (chống CSRF): trang vẫn xem được nhưng khách không thêm được món. Ví dụ với nginx:
+
+  ```nginx
+  proxy_set_header Host $host;
+  ```
+
+  Tên miền có cổng riêng (vd. `:8443`) thì dùng `$http_host`.
+- **Chạy nhiều máy chủ Next**: dùng chung một bản build, hoặc đặt cùng `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` lúc build.
+
 ## Tài liệu
 
 | Tài liệu | Nội dung |
