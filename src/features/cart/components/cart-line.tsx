@@ -24,13 +24,18 @@ const SAVE_DELAY_MS = 500
 const TEXT_BUTTON =
   "inline-flex min-h-11 min-w-11 cursor-pointer items-center rounded-sm text-body-strong underline disabled:cursor-not-allowed disabled:opacity-50"
 
-/** Một món trong giỏ (DESIGN.md 2.5). `onGone`: món vừa biến khỏi giỏ, kèm câu báo cho khách. */
+/**
+ * Một món trong giỏ (DESIGN.md 2.5). `onGone`: món vừa biến khỏi giỏ, kèm câu báo cho khách. `onUnsaved`: món có thay
+ * đổi mà giỏ chưa ghi nhận.
+ */
 export function CartLine({
   item,
   onGone,
+  onUnsaved,
 }: {
   item: CartItem
   onGone: (message: string) => void
+  onUnsaved: (slug: string, unsaved: boolean) => void
 }) {
   const { slug, name } = item
   const { linked, editable, problem, oldPrice } = cartLineView(item)
@@ -44,6 +49,12 @@ export function CartLine({
   const waiting = useRef<{ timer: number; quantity: number }>(null)
   /** Tăng sau mỗi lần sửa, để kết quả của lần gửi trước không đè lên số mới chọn. */
   const edit = useRef(0)
+
+  const unsaved = draft !== null || removing
+  useEffect(() => {
+    onUnsaved(slug, unsaved)
+    return () => onUnsaved(slug, false)
+  }, [onUnsaved, slug, unsaved])
 
   function cancelWaiting() {
     if (waiting.current) window.clearTimeout(waiting.current.timer)

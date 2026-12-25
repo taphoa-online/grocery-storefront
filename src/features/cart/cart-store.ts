@@ -33,6 +33,18 @@ export function publishCart(cart: Cart) {
   publish({ cart, itemCount: cart.itemCount })
 }
 
+/** Đặt hàng xong thì backend đã làm trống giỏ. */
+export function clearCart() {
+  publishCart({
+    items: [],
+    itemCount: 0,
+    totalQuantity: 0,
+    subtotal: 0,
+    readyToCheckout: false,
+    expiresAt: null,
+  })
+}
+
 /** Số món tải riêng cho đầu trang. Bỏ qua khi đã có cả giỏ: số này có thể được đọc trước lần sửa vừa rồi. */
 export function publishItemCount(itemCount: number) {
   if (current.cart === null) publish({ cart: null, itemCount })

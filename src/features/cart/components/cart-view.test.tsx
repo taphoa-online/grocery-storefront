@@ -103,6 +103,33 @@ describe("sửa số lượng", () => {
   })
 })
 
+describe("nút Đặt hàng", () => {
+  const link = () => screen.queryByRole("link", { name: t.checkout.submit })
+
+  it("khoá tới khi số lượng đã lưu", async () => {
+    change.mockResolvedValue(ok(cartOf({ quantity: 2 })))
+    render(<CartView cart={cartOf({})} />)
+    expect(link()).toHaveAttribute("href", "/thanh-toan")
+    await plus()
+    expect(link()).toBeNull()
+    expect(button(t.checkout.submit)).toBeDisabled()
+    await vi.waitFor(() => expect(link()).toBeVisible())
+  })
+
+  it("chưa lưu được vì mất mạng → vẫn khoá", async () => {
+    change.mockRejectedValue(new TypeError("Failed to fetch"))
+    render(<CartView cart={cartOf({})} />)
+    await plus()
+    await screen.findByRole("button", { name: t.common.retry })
+    expect(link()).toBeNull()
+  })
+
+  it("có món chưa mua được → khoá", () => {
+    render(<CartView cart={cartOf({ status: "OUT_OF_STOCK" })} />)
+    expect(button(t.checkout.submit)).toBeDisabled()
+  })
+})
+
 describe("bỏ món", () => {
   it("món cuối → báo, đưa focus tới câu báo, hiện giỏ trống", async () => {
     remove.mockResolvedValue(ok(cartOf()))

@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge"
 import { Notice } from "@/components/ui/notice"
 import { BankTransfer } from "@/features/orders/components/bank-transfer"
 import { CancelOrder } from "@/features/orders/components/cancel-order"
+import { OrderTotals } from "@/features/orders/components/order-totals"
+import { PlacedNotice } from "@/features/orders/components/placed-notice"
 import {
   isTransferOverdue,
   orderStatusView,
@@ -44,37 +46,6 @@ function Item({ item }: { item: OrderItem }) {
   )
 }
 
-function Totals({ order }: { order: Order }) {
-  const rows = [
-    [t.order.subtotal, formatVnd(order.subtotal)],
-    ...(order.discountTotal > 0
-      ? [[t.order.discount, `−${formatVnd(order.discountTotal)}`]]
-      : []),
-    [
-      t.order.shippingFee,
-      order.shippingFee > 0
-        ? formatVnd(order.shippingFee)
-        : t.order.freeShipping,
-    ],
-  ]
-  return (
-    <dl className="flex flex-col gap-2">
-      {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-wrap justify-between gap-x-4">
-          <dt>{label}</dt>
-          <dd className="tabular-nums">{value}</dd>
-        </div>
-      ))}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-hairline pt-2">
-        <dt>{t.order.grandTotal}</dt>
-        <dd className="text-price-lg tabular-nums">
-          {formatVnd(order.grandTotal)}
-        </dd>
-      </div>
-    </dl>
-  )
-}
-
 /** Trang một đơn hàng. `now`: mili-giây lúc dựng trang. */
 export function OrderView({ order, now }: { order: Order; now: number }) {
   const { label, tone, note } = orderStatusView(order)
@@ -82,6 +53,7 @@ export function OrderView({ order, now }: { order: Order; now: number }) {
   const overdue = !!bankTransfer && isTransferOverdue(bankTransfer.dueAt, now)
   return (
     <>
+      {order.status === "PENDING" && <PlacedNotice code={order.code} />}
       <div className="flex flex-col items-start gap-2">
         <h1 className="text-page-title">{t.order.titleOf(order.code)}</h1>
         <Badge tone={tone}>{t.order.status[label]}</Badge>
@@ -107,7 +79,7 @@ export function OrderView({ order, now }: { order: Order; now: number }) {
           </section>
         </div>
         <div className="flex flex-col gap-8">
-          <Totals order={order} />
+          <OrderTotals {...order} />
           <section className="flex flex-col gap-1 wrap-anywhere">
             <h2 className="text-section-title">{t.order.payment}</h2>
             <p>{t.order.paymentMethod[order.paymentMethod]}</p>
