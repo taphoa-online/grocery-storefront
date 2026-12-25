@@ -4,6 +4,8 @@ export const CART_HREF = "/gio-hang"
 /** Không phải trang: trả số món dạng JSON cho đầu trang. */
 export const CART_ITEM_COUNT_HREF = "/gio-hang/so-mon"
 
+export const CHECKOUT_HREF = "/thanh-toan"
+
 /** Trang tra cứu đơn. Cũng là `Path` của cookie nhớ đơn. */
 export const ORDERS_HREF = "/don-hang"
 

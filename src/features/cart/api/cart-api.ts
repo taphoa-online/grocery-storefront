@@ -4,6 +4,10 @@ import type { Api, ApiRequest } from "@/lib/api/create-api"
 
 const CART_TOKEN_HEADER = "X-Cart-Token"
 
+export function cartHeaders(token: string | null): Record<string, string> {
+  return token ? { [CART_TOKEN_HEADER]: token } : {}
+}
+
 /** `token`: mã giỏ mới khi backend vừa tạo giỏ, không thì mã đã gửi. */
 export type CartResponse = { cart: Cart; token: string | null }
 
@@ -14,7 +18,7 @@ async function send(
 ): Promise<CartResponse> {
   const { data, headers } = await api.request<Cart>({
     ...request,
-    headers: token ? { [CART_TOKEN_HEADER]: token } : {},
+    headers: cartHeaders(token),
   })
   return {
     cart: data,
