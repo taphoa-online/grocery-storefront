@@ -1,5 +1,8 @@
 /** Mọi đường dẫn của trang bán hàng tạo ở đây (DESIGN.md Phần 3, câu 8). */
 export const HOME_HREF = "/"
+export const CART_HREF = "/gio-hang"
+/** Không phải trang: trả số món dạng JSON cho đầu trang. */
+export const CART_ITEM_COUNT_HREF = "/gio-hang/so-mon"
 
 /** Trang 1 không kèm số trang. */
 export function categoryHref(slug: string, page = 1): string {
