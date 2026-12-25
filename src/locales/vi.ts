@@ -29,6 +29,14 @@ export const vi = {
     traceId: (id: string) => `Mã tra cứu: ${id}`,
     /** Tiền Việt Nam; `amount` đã có dấu phân cách. */
     vnd: (amount: string) => `${amount}đ`,
+    optional: "(không bắt buộc)",
+  },
+
+  quantity: {
+    label: (name: string) => `Số lượng ${name}`,
+    input: "Số lượng",
+    decrease: "Giảm",
+    increase: "Tăng",
   },
 
   home: {
