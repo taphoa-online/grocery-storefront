@@ -4,6 +4,7 @@ const BASE =
 const VARIANTS = {
   primary: "bg-brand-600 text-canvas hover:bg-brand-700 active:bg-brand-800",
   secondary: "border border-border-input bg-canvas text-ink hover:bg-surface-2",
+  danger: "bg-danger-strong text-canvas hover:bg-danger-fg",
 } as const
 
 /** Class của nút (DESIGN.md 2.5), dùng chung cho `<button>` và `<Link>` trông như nút. */

@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 
 const TONES = {
   success: "bg-success-bg text-success-fg",
+  warning: "bg-warning-bg text-warning-fg",
+  info: "bg-info-bg text-info-fg",
   neutral: "bg-neutral-bg text-neutral-fg",
 } as const
 
