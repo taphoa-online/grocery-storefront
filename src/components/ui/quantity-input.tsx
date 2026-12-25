@@ -23,6 +23,9 @@ export function QuantityInput({
 }) {
   /** Chữ đang gõ, `null` khi không gõ. */
   const [draft, setDraft] = useState<string | null>(null)
+  const typed = draft === null ? null : parseQuantity(draft)
+  // `value` khác số vừa gõ nghĩa là bên ngoài đã đổi (vd. không đủ hàng nên về số cũ) → bỏ chữ đang gõ.
+  const showDraft = draft !== null && (typed === null || typed === value)
   const step = (next: number) => {
     setDraft(null)
     onChange(next)
@@ -50,7 +53,7 @@ export function QuantityInput({
         aria-label={t.quantity.input}
         className="h-full w-11 text-center tabular-nums outline-none disabled:opacity-50"
         disabled={disabled}
-        value={draft ?? String(value)}
+        value={showDraft ? draft : String(value)}
         onChange={(event) => {
           const text = event.target.value
           setDraft(text)
